@@ -1,0 +1,86 @@
+Execution evidence: all analytical queries were run on SQLite using the actual supplied CSV data and equivalent table definitions. MySQL-specific DDL has not been executed.
+
+Q1 Reconcile source and integrated counts
+snapshot  source_rows
+   March        18604
+December         5385
+Combined        23989
+
+Q2 Count and average rent by period and governorate
+ period governorate  listings  average_rent_egp
+2026-03       Cairo     15082          85235.61
+2026-03        Giza      3396          66473.61
+2026-03  Alexandria       126          29827.83
+2026-12       Cairo      4065          86599.83
+2026-12        Giza      1167          65773.23
+2026-12  Alexandria       153          28153.59
+
+Q3 Property type comparison
+ period property_type  listings  average_rent_egp
+2026-03         Villa      1941         194261.81
+2026-03    Twin House       550         140338.53
+2026-03     Townhouse       636         117677.99
+2026-03     Penthouse       563          90059.48
+2026-03        Duplex       847          85836.13
+2026-03        iVilla       249          72265.30
+2026-03     Apartment     13818          61118.38
+2026-12         Villa       487         212979.25
+2026-12    Twin House       134         167577.01
+2026-12     Townhouse       175         117332.57
+2026-12     Penthouse       145         105950.04
+2026-12        Duplex       252          94063.84
+2026-12        iVilla        54          72573.98
+2026-12     Apartment      4138          58820.18
+
+Q4 Rent per sqm in sufficiently represented towns, excluding area below 10 sqm
+governorate                         town  valid_listings  average_rent_per_sqm_egp
+      Cairo                      Zamalek             556                    561.67
+      Cairo               New Cairo City           15218                    410.54
+      Cairo                     Mokattam             278                    403.54
+       Giza                        Dokki              71                    396.71
+      Cairo               New Heliopolis              37                    378.22
+      Cairo                 Hay El Maadi             985                    344.80
+       Giza            Sheikh Zayed City            2908                    337.93
+      Cairo                    Ring Road              45                    326.20
+      Cairo                     Madinaty            1160                    313.78
+       Giza               6 October City            1496                    287.36
+       Giza                  Mohandessin              46                    277.95
+      Cairo                     El Nozha              54                    214.53
+      Cairo                    Nasr City             255                    198.31
+ Alexandria                    Hay Wasat              38                    189.40
+      Cairo  Heliopolis - Masr El Gedida              85                    185.58
+ Alexandria         Alexandria Compounds              38                    175.05
+ Alexandria                    Hay Sharq             185                    167.84
+      Cairo Mostakbal City - Future City              98                    156.84
+      Cairo             New Capital City              79                    150.84
+      Cairo                 Shorouk City             240                    143.55
+
+Q5 Rank districts within each governorate, at least 30 listings
+governorate                 town                     district  listings  average_rent_egp  rent_rank
+ Alexandria Alexandria Compounds                       Sawary        34          28038.44          1
+ Alexandria            Hay Sharq                       Smouha        77          26493.51          2
+      Cairo       New Cairo City                  El Katameya       777         210944.72          1
+      Cairo              Zamalek             Hassan Sabri St.        31         161000.00          2
+      Cairo              Zamalek               El Gezirah St.        30         145691.70          3
+      Cairo             Mokattam                 Uptown Cairo       267         130106.07          4
+      Cairo       New Cairo City         Ext North Inves Area        70         126663.14          5
+       Giza       6 October City                Al Wahat Road       137         112642.93          1
+       Giza       6 October City        26th of July Corridor        52         107269.19          2
+       Giza       6 October City Cairo Alexandria Desert Road       403          87431.72          3
+       Giza    Sheikh Zayed City       Sheikh Zayed Compounds      2279          70832.58          4
+       Giza    Sheikh Zayed City                17th District        31          63322.58          5
+
+Q6 Furnishing comparison, keep unknown separate
+furnishing  listings  average_rent
+    PARTLY      6509      89438.86
+       YES     13532      85157.99
+   Unknown       314      77188.85
+        NO      3634      52109.64
+
+Q7 Unadjusted mean change across snapshots
+ march_mean  december_mean  change_pct
+    81435.5       80425.84       -1.24
+
+Q8 Composition-adjusted mean change (March weights across common segments)
+ march_adjusted  december_adjusted  change_pct
+       81427.94           84884.72        4.25
